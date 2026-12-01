@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Recapo — AI meeting notes",
+  "version": "0.1.0",
+  "description": "Live transcripts and AI summaries for Google Meet, Zoom and Microsoft Teams, from captions. No bot joins your call.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Recapo" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://meet.google.com/*",
+        "https://teams.microsoft.com/*",
+        "https://teams.live.com/*",
+        "https://*.zoom.us/*",
+        "https://app.zoom.us/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost/mock/*", "http://127.0.0.1/mock/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
