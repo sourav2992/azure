@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recapo — meeting notes that write themselves</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Auth -->
+  <section id="auth" class="auth" hidden>
+    <div class="auth-card">
+      <div class="brand brand-lg"><span class="logo">R</span> Recapo</div>
+      <p class="muted">Live transcripts and AI notes for Google Meet, Zoom and Teams.</p>
+      <form id="auth-form">
+        <label id="name-row">Name<input name="name" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Password<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+        <p id="auth-error" class="error" hidden></p>
+        <button class="btn primary wide" type="submit" id="auth-submit">Create account</button>
+      </form>
+      <p class="muted small" id="auth-switch-row"><span id="auth-switch-text">Already have an account?</span>
+        <button class="link" id="auth-switch" type="button">Sign in</button></p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand"><span class="logo">R</span> Recapo</div>
+        <button class="btn primary" id="new-btn" title="Import a transcript">+ New</button>
+      </div>
+      <div class="search"><input id="search" type="search" placeholder="Search all meetings…" aria-label="Search meetings"></div>
+      <nav id="meeting-list" class="meeting-list" aria-label="Meetings"></nav>
+      <div class="sidebar-foot">
+        <button class="link" id="ext-btn">Connect Chrome extension</button>
+        <div class="me"><span id="me-name"></span><button class="link" id="logout">Sign out</button></div>
+      </div>
+    </aside>
+
+    <main id="main" class="main">
+      <div class="empty" id="empty">
+        <h2>No meeting selected</h2>
+        <p class="muted">Pick a meeting on the left, import a transcript, or join a call with the extension on.</p>
+      </div>
+      <article id="detail" hidden></article>
+    </main>
+  </div>
+
+  <!-- Import dialog -->
+  <dialog id="import-dlg">
+    <form method="dialog" id="import-form">
+      <h3>Import a transcript</h3>
+      <p class="muted small">Paste text like <code>Priya: Let's ship Friday</code>, or upload a .vtt / .srt / .txt file
+        (Zoom, Teams and Meet transcript exports all work).</p>
+      <label>Title<input name="title" placeholder="Weekly sync"></label>
+      <label>Transcript<textarea name="text" rows="10" placeholder="Speaker: what they said…"></textarea></label>
+      <label class="file">Or upload a file <input type="file" id="import-file" accept=".vtt,.srt,.txt,text/*"></label>
+      <p id="import-error" class="error" hidden></p>
+      <div class="dlg-actions">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn primary" id="import-submit" value="ok">Import &amp; summarize</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Extension dialog -->
+  <dialog id="ext-dlg">
+    <form method="dialog">
+      <h3>Capture live meetings</h3>
+      <ol class="steps">
+        <li>Open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click <b>Load unpacked</b> and pick the
+          <code>extension</code> folder of this project.</li>
+        <li>Click the Recapo icon and sign in with this account (server: <code id="ext-server"></code>).</li>
+        <li>Join a Google Meet, Zoom (web) or Teams (web) call and <b>turn on captions</b>. Recapo saves the transcript
+          here as people talk and writes the summary when you leave.</li>
+      </ol>
+      <p class="muted small">Want to try it without a real call? Open a <a href="/mock/meet?harness=1" target="_blank">simulated meeting</a>
+        — it runs the same caption reader as the extension.</p>
+      <div class="dlg-actions"><button class="btn primary" value="ok">Got it</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
